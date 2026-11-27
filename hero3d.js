@@ -46,15 +46,16 @@ scene.fog = new THREE.FogExp2(0x06302F, 0.028);
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
 
 /* ---------- assets ---------- */
-const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const load1 = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const loadImg = async (src) => { for (const p of ['', 'assets/pets/', 'assets/env/', 'assets/']) { const i = await load1(p + src); if (i) return i; } return null; };
 const IM = {};
-const qr = await fetch('assets/qr.json').then((r) => r.json()).catch(() => null);
-await Promise.all(['baron', 'marta', 'rex', 'alma', 'simba', 'jessie', 'kitten', 'duo'].map(async (k) => { IM[k] = await loadImg('assets/pets/' + k + '.jpg'); }));
-IM.forest = await loadImg('assets/env/forest.jpg');
+const qr = await fetch('qr.json').then((r) => r.json()).catch(() => fetch('assets/qr.json').then((r) => r.json())).catch(() => null);
+await Promise.all(['baron', 'marta', 'rex', 'alma', 'simba', 'jessie', 'kitten', 'duo'].map(async (k) => { IM[k] = await loadImg('' + k + '.jpg'); }));
+IM.forest = await loadImg('forest.jpg');
 try { await Promise.all([document.fonts.load('800 40px Unbounded'), document.fonts.load('700 20px Manrope'), document.fonts.load('600 20px Manrope')]); } catch (e) {}
 
 const pmrem = new THREE.PMREMGenerator(renderer);
-new THREE.TextureLoader().load('assets/env/studio.png', (env) => { env.mapping = THREE.EquirectangularReflectionMapping; env.colorSpace = THREE.SRGBColorSpace; scene.environment = pmrem.fromEquirectangular(env).texture; scene.environmentIntensity = 1.25; env.dispose(); pmrem.dispose(); });
+loadImg('studio.png').then((im) => { if (!im) return; const env = new THREE.Texture(im); env.needsUpdate = true; env.mapping = THREE.EquirectangularReflectionMapping; env.colorSpace = THREE.SRGBColorSpace; scene.environment = pmrem.fromEquirectangular(env).texture; scene.environmentIntensity = 1.25; env.dispose(); pmrem.dispose(); });
 
 /* ---------- canvas drawing helpers ---------- */
 const rr = (x, ctx, X, Y, W, H, R) => { ctx.beginPath(); ctx.moveTo(X + R, Y); ctx.arcTo(X + W, Y, X + W, Y + H, R); ctx.arcTo(X + W, Y + H, X, Y + H, R); ctx.arcTo(X, Y + H, X, Y, R); ctx.arcTo(X, Y, X + W, Y, R); ctx.closePath(); };
