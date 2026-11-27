@@ -254,7 +254,7 @@ Object.assign(PC.T, {
 });
 
 /* ---------- Cinematic hero (hero3d.js) ---------- */
-PC.PHOTO = { baron:'assets/pets/baron.jpg', marta:'assets/pets/marta.jpg', rex:'assets/pets/rex.jpg', alma:'assets/pets/alma.jpg', simba:'assets/pets/simba.jpg', jessie:'assets/pets/jessie.jpg' };
+PC.PHOTO = { baron:'/PetCare-/baron.jpg', marta:'/PetCare-/marta.jpg', rex:'/PetCare-/rex.jpg', alma:'/PetCare-/alma.jpg', simba:'/PetCare-/simba.jpg', jessie:'/PetCare-/jessie.jpg' };
 PC.PETS.forEach((p) => { p.photo = PC.PHOTO[p.id]; });
 Object.assign(PC.T, {
   hx_t0:['Pet Care','Pet Care','Pet Care'], hx_s0:['Каждое животное заслуживает дом.','Әр жануар үйге лайық.','Every animal deserves a home.'],
